@@ -27,6 +27,10 @@ def main():
     asteroidfield=AsteroidField()
     P1=Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
     
+    print(f"Starting Asteroids with pygame version: {version}")
+    print(f"Screen width: {SCREEN_WIDTH}")
+    print(f"Screen height: {SCREEN_HEIGHT}")
+    
     #game loop
     while True:
         log_state()
@@ -35,6 +39,11 @@ def main():
                 return
         updatable.update(dt)
         for asteroid in asteroids:
+            for shot in  shots:
+                if asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
             if asteroid.collides_with(P1):
                 log_event("player_hit")
                 print("Game over!")
@@ -45,9 +54,7 @@ def main():
         pygame.display.flip()
         dt=clock.tick(60)/1000
         
-        print(f"Starting Asteroids with pygame version: {version}")
-        print(f"Screen width: {SCREEN_WIDTH}")
-        print(f"Screen height: {SCREEN_HEIGHT}")
+    
 
 
 if __name__ == "__main__":
